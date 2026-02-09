@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Valentine's Day Card</title>
+    <link rel="stylesheet" href="style.css">
+    <script defer src="script.js"></script>
+</head>
+<body>
+  
+    
+    <!-- Background Music -->
+    <audio id="bgMusic" loop>
+        <source src="love-song.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Floating Hearts Container -->
+    <div id="floating-hearts"></div>
+
+    <div class="container">
+        <!-- Valentine Card -->
+        <div class="card" id="valentineCard">
+            <div class="heart"></div>
+            <p class="click-text">Click to Open</p>
+        </div>
+
+        <!-- Inside Card -->
+        <div class="inside-card" id="insideCard">
+            <span class="close-btn" onclick="closeCard()">×</span>
+            <h2 class="title" style="color: red;">Happy Valentine's Day!</h2>
+            
+            <!-- Image Gallery -->
+            <div class="gallery">
+                <div class="photo">
+                    <img src="image1.jpg" alt="Picture 1">
+                    <p class="message"><b>You make the world brighter!</b></p>
+                </div>
+                <div class="photo">
+                    <img src="image2.jpg" alt="Picture 2">
+                    <p class="message"><b>Every moment with you is special.</b></p>
+                </div>
+                <div class="photo">
+                    <img src="image3.jpg" alt="Picture 3">
+                    <p class="message"><b>Thank you for being amazing!</b></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Ensure card clicks register anywhere
+        document.getElementById("valentineCard").addEventListener("click", openCard);
+
+        function openCard() {
+            document.querySelector(".card").classList.add("open");
+            document.getElementById("insideCard").classList.add("open");
+            document.getElementById("bgMusic").play();
+            createFloatingHearts();
+            revealImagesOneByOne();
+        }
+        
+        function closeCard() {
+            document.querySelector(".card").classList.remove("open");
+            document.getElementById("insideCard").classList.remove("open");
+            document.getElementById("bgMusic").pause();
+            
+            let images = document.querySelectorAll(".photo img");
+            let messages = document.querySelectorAll(".photo .message");
+        
+            images.forEach((img) => {
+                img.style.opacity = "0";
+                img.style.transform = "scale(0.8)";
+            });
+        
+            messages.forEach((msg) => {
+                msg.style.opacity = "0";
+            });
+        }
+        
+        function revealImagesOneByOne() {
+            let images = document.querySelectorAll(".photo img");
+            let messages = document.querySelectorAll(".photo .message");
+        
+            images.forEach((img, index) => {
+                setTimeout(() => {
+                    img.style.opacity = "1";
+                    img.style.transform = "scale(1)";
+                }, index * 1500);
+            });
+        
+            messages.forEach((msg, index) => {
+                setTimeout(() => {
+                    msg.style.opacity = "1";
+                }, index * 2000);
+            });
+        }
+        
+        function createFloatingHearts() {
+            let count = 0;
+            let interval = setInterval(() => {
+                if (count >= 10) {
+                    clearInterval(interval);
+                    return;
+                }
+                let heart = document.createElement("div");
+                heart.innerHTML = "❤️";
+                heart.classList.add("floating-heart");
+                heart.style.left = Math.random() * 90 + "vw";
+                document.body.appendChild(heart);
+
+                setTimeout(() => {
+                    heart.remove();
+                }, 5000);
+                count++;
+            }, 300);
+        }
+    </script>
+
+</body>
+</html>
